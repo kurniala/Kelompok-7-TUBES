@@ -28,7 +28,6 @@ class TransaksiController extends Controller
         $this->render('transaksi/index', ['title' => 'Transaksi', 'filter' => $filter, 'data' => $data, 'page' => $page]);
     }
 
-    /** Nota / rincian transaksi (JOIN Transaksi-Pelanggan-Detail-Menu). */
     public function show(int $id): void
     {
         $t = $this->trx->find($id) ?? $this->notFound();
@@ -59,7 +58,6 @@ class TransaksiController extends Controller
         $this->persist($id);
     }
 
-    /** UPDATE pelunasan PO saat pelanggan mengambil kue. */
     public function lunasi(int $id): void
     {
         $this->requirePost();
@@ -73,7 +71,6 @@ class TransaksiController extends Controller
         redirect($this->input('next') === 'show' ? "transaksi/show/$id" : ($this->safeNext() ?? 'transaksi'));
     }
 
-    /** DELETE pembatalan PO — hanya yang belum lunas (sesuai Query D laporan). */
     public function delete(int $id): void
     {
         $this->requirePost();
@@ -86,8 +83,6 @@ class TransaksiController extends Controller
         }
         redirect('transaksi');
     }
-
-    /* ------------------------------------------------------------ */
 
     private function safeNext(): ?string
     {
@@ -126,7 +121,6 @@ class TransaksiController extends Controller
             $errors[] = 'Tanggal tidak valid.';
         }
 
-        // Baris item: id_menu[] & qty[]; gabungkan menu kembar, buang qty <= 0
         $ids = (array) ($_POST['id_menu'] ?? []);
         $qtys = (array) ($_POST['qty'] ?? []);
         $merged = [];
@@ -141,7 +135,6 @@ class TransaksiController extends Controller
             $errors[] = 'Tambahkan minimal satu item kue dengan jumlah lebih dari 0.';
         }
 
-        // Harga SELALU diambil dari database, bukan dari input browser
         $prices = $this->menu->findMany(array_keys($merged));
         $items = [];
         $total = 0;
@@ -178,7 +171,7 @@ class TransaksiController extends Controller
             $antar = 0;
             $dp = 0;
             if ($idPel > 0 && $this->pel->find($idPel)) {
-                $pelId = $idPel; // penjualan harian boleh mencatat pelanggan, tidak wajib
+                $pelId = $idPel;
             }
         }
 

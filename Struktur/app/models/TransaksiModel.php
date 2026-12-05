@@ -3,7 +3,6 @@ declare(strict_types=1);
 
 class TransaksiModel extends Model
 {
-    /** Ekspresi SQL reusable */
     private const GRAND = '(t.total_tagihan + t.biaya_antar)';
     private const SISA  = "(CASE WHEN t.status_bayar = 'Lunas' THEN 0 ELSE t.total_tagihan + t.biaya_antar - t.nominal_dp END)";
 
@@ -61,7 +60,6 @@ class TransaksiModel extends Model
         );
     }
 
-    /** Rincian nota (Query E pada laporan: JOIN Transaksi-Detail-Menu). */
     public function details(int $id): array
     {
         return $this->all(
@@ -71,11 +69,6 @@ class TransaksiModel extends Model
         );
     }
 
-    /**
-     * Simpan header + detail dalam satu transaksi database (atomik).
-     * @param array $h  kolom TRANSAKSI
-     * @param array $items list [id_menu, qty, subtotal]
-     */
     public function save(?int $id, array $h, array $items): int
     {
         return $this->transaction(function () use ($id, $h, $items) {
@@ -114,7 +107,6 @@ class TransaksiModel extends Model
         });
     }
 
-    /** Pelunasan (Query C): status Lunas dan nominal_dp = total + biaya antar. */
     public function lunasi(int $id): void
     {
         $this->run(
@@ -123,7 +115,6 @@ class TransaksiModel extends Model
         );
     }
 
-    /** Pembatalan (Query D): hanya yang belum lunas. @return bool apakah ada baris terhapus */
     public function deleteBelumLunas(int $id): bool
     {
         return $this->run(

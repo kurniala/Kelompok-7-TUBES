@@ -1,10 +1,6 @@
 <?php
 declare(strict_types=1);
 
-/**
- * Router: /controller/action/param1/param2  ->  ControllerController::action(param1, param2)
- * Default: /  -> DashboardController::index
- */
 final class Router
 {
     private const ALIASES = [
@@ -45,7 +41,6 @@ final class Router
             $this->notFound();
         }
         $ref = new ReflectionMethod($class, $action);
-        // hanya method public yang dideklarasikan di controller itu sendiri
         if (!$ref->isPublic() || $ref->getDeclaringClass()->getName() !== $class) {
             $this->notFound();
         }

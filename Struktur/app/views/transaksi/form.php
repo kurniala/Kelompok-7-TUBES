@@ -9,7 +9,6 @@ $pelV   = (int) old('id_pelanggan', $t['id_pelanggan'] ?? (int) ($_GET['pelangga
 $antarV = old('biaya_antar', $t['biaya_antar'] ?? 0);
 $dpV    = old('nominal_dp', ($t['tipe_transaksi'] ?? '') === 'PO' ? ($t['nominal_dp'] ?? 0) : 0);
 
-// baris item: dari input lama (setelah error), atau dari data tersimpan, atau satu baris kosong
 $rows = [];
 if (isset($_SESSION['_old']['id_menu'])) {
     foreach ((array) $_SESSION['_old']['id_menu'] as $i => $mid) {

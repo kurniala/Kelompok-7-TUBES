@@ -13,7 +13,6 @@ function config(string $key, $default = null)
     return $v;
 }
 
-/** Escape output (anti-XSS). */
 function e($v): string
 {
     return htmlspecialchars((string) $v, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
@@ -68,8 +67,6 @@ function valid_time(?string $t): bool
     return (bool) preg_match('/^([01]\d|2[0-3]):[0-5]\d(:[0-5]\d)?$/', (string) $t);
 }
 
-/* ---------- URL ---------- */
-
 function base_path(): string
 {
     static $base = null;
@@ -108,8 +105,6 @@ function is_active(string $prefix): string
     return ($uri === $prefix || str_starts_with($uri, $prefix . '/')) ? 'is-active' : '';
 }
 
-/* ---------- Form state, flash, CSRF ---------- */
-
 function old(string $key, $default = '')
 {
     return $_SESSION['_old'][$key] ?? $default;
@@ -131,8 +126,6 @@ function csrf_field(): string
 {
     return '<input type="hidden" name="_token" value="' . e(Csrf::token()) . '">';
 }
-
-/* ---------- UI helpers ---------- */
 
 function badge_status(string $status): string
 {
@@ -202,8 +195,6 @@ function paginate(int $page, int $pages, array $query = []): string
     return $out . '</nav>';
 }
 
-/* ---------- Grafik SVG (server-side, tanpa library) ---------- */
-
 function nice_step(float $raw): float
 {
     if ($raw <= 0) {
@@ -229,7 +220,6 @@ function short_rp(float $n): string
     return (string) (int) $n;
 }
 
-/** Grafik batang ganda: pemasukan vs pengeluaran per hari. $rows: tgl, omzet, belanja */
 function svg_bars(array $rows): string
 {
     $n = count($rows);

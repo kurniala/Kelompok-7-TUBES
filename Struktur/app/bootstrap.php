@@ -4,7 +4,6 @@ declare(strict_types=1);
 $GLOBALS['config'] = require BASE_PATH . '/config/config.php';
 date_default_timezone_set($GLOBALS['config']['timezone']);
 
-// Autoload sederhana: core -> models -> controllers
 spl_autoload_register(function (string $class): void {
     foreach (['core', 'models', 'controllers'] as $dir) {
         $file = BASE_PATH . "/app/$dir/$class.php";

@@ -1,12 +1,8 @@
 <?php
 declare(strict_types=1);
 
-/**
- * Base Controller (C pada MVC): render view, guard login, validasi CSRF, helper input.
- */
 abstract class Controller
 {
-    /** Action yang boleh diakses tanpa login. */
     protected array $publicActions = [];
 
     public function before(string $action): void
@@ -18,7 +14,6 @@ abstract class Controller
 
     protected function render(string $__view, array $__data = [], string $__layout = 'main'): void
     {
-        // nama parameter diawali "__" agar tidak bentrok dengan variabel view (mis. $data, $title)
         extract($__data, EXTR_SKIP);
         $flashes = pull_flash();
 
@@ -26,7 +21,6 @@ abstract class Controller
         require BASE_PATH . "/app/views/$__view.php";
         $content = ob_get_clean();
 
-        // old input hanya berlaku untuk satu render
         unset($_SESSION['_old']);
 
         require BASE_PATH . "/app/views/layouts/$__layout.php";

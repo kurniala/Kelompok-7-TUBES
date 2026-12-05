@@ -1,13 +1,8 @@
 <?php
 declare(strict_types=1);
 
-/**
- * Query agregat untuk dashboard & laporan (turunan Query 1 dan Query 2 di Bab V).
- * Definisi mengikuti laporan: omzet = SUM(total_tagihan + biaya_antar) transaksi berstatus Lunas.
- */
 class LaporanModel extends Model
 {
-    /** Ringkasan satu tanggal: omzet, belanja bahan, laba kotor (Query 1). */
     public function ringkasanHarian(string $tgl): array
     {
         $omzet = (int) $this->value(
@@ -32,7 +27,6 @@ class LaporanModel extends Model
         ];
     }
 
-    /** Total sisa tagihan seluruh PO yang belum lunas (piutang). */
     public function piutang(): array
     {
         $r = $this->one(
@@ -42,10 +36,6 @@ class LaporanModel extends Model
         return ['jml' => (int) $r['jml'], 'sisa' => (int) $r['sisa']];
     }
 
-    /**
-     * Rekap harian untuk rentang tanggal. Memakai gabungan tanggal transaksi & pengeluaran
-     * sehingga hari yang hanya ada belanja (tanpa penjualan) tetap muncul.
-     */
     public function rekapHarian(string $dari, string $sampai): array
     {
         return $this->all(
@@ -66,7 +56,6 @@ class LaporanModel extends Model
         );
     }
 
-    /** Deret N hari berakhir pada $akhir, hari kosong diisi 0 (untuk grafik). */
     public function deret(string $akhir, int $hari): array
     {
         $awal = date('Y-m-d', strtotime("$akhir -" . ($hari - 1) . ' days'));
@@ -96,7 +85,6 @@ class LaporanModel extends Model
         );
     }
 
-    /** Pemasukan (lunas) dipisah per tipe: Harian vs PO. */
     public function komposisiTipe(string $dari, string $sampai): array
     {
         $rows = $this->all(
@@ -112,10 +100,6 @@ class LaporanModel extends Model
         return $out;
     }
 
-    /**
-     * Jadwal PO (Query 2 diperluas): PO dari tanggal $dari s.d. $sampai beserta sisa tagihan,
-     * pelanggan, dan jam mulai menggoreng (jam ambil dikurangi lead time).
-     */
     public function jadwalPo(string $dari, string $sampai): array
     {
         $rows = $this->all(

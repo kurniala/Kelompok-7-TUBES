@@ -21,7 +21,6 @@ class LaporanController extends Controller
         ]);
     }
 
-    /** Unduh rekap harian sebagai CSV (separator titik-koma agar rapi di Excel Indonesia). */
     public function export(): void
     {
         [$dari, $sampai] = $this->range();
@@ -52,7 +51,6 @@ class LaporanController extends Controller
         if ($dari > $sampai) {
             [$dari, $sampai] = [$sampai, $dari];
         }
-        // batasi rentang agar halaman tetap ringan (maks. 366 hari)
         if ((strtotime($sampai) - strtotime($dari)) / 86400 > 366) {
             $dari = date('Y-m-d', strtotime("$sampai -366 days"));
         }

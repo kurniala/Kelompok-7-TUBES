@@ -1,9 +1,3 @@
--- =====================================================================
--- Database  : db_kue_mama_kembar
--- Sumber    : Laporan Basis Data UMKM Kue Mama Kembar (Bab IV & Lampiran F)
--- Tambahan  : tabel ADMIN_USERS untuk login dashboard (tidak ada di ERD laporan)
--- =====================================================================
-
 CREATE DATABASE IF NOT EXISTS db_kue_mama_kembar
   CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE db_kue_mama_kembar;
@@ -15,7 +9,6 @@ DROP TABLE IF EXISTS PELANGGAN;
 DROP TABLE IF EXISTS MENU;
 DROP TABLE IF EXISTS ADMIN_USERS;
 
--- ---------- DDL (Bab 4.3) ----------
 CREATE TABLE PELANGGAN (
   id_pelanggan   INT AUTO_INCREMENT PRIMARY KEY,
   nama_pelanggan VARCHAR(100) NOT NULL,
@@ -35,7 +28,7 @@ CREATE TABLE TRANSAKSI (
   tgl_transaksi  DATE NOT NULL,
   jam_ambil      TIME NULL,
   total_tagihan  INT DEFAULT 0,
-  biaya_antar    INT DEFAULT 0,          -- ALTER TABLE pada Bab 4.4 (digabung ke CREATE)
+  biaya_antar    INT DEFAULT 0,         
   nominal_dp     INT DEFAULT 0,
   status_bayar   ENUM('Lunas','Belum Lunas') NOT NULL,
   FOREIGN KEY (id_pelanggan) REFERENCES PELANGGAN(id_pelanggan) ON DELETE SET NULL
@@ -61,7 +54,6 @@ CREATE TABLE PENGELUARAN (
 CREATE INDEX idx_transaksi_tgl  ON TRANSAKSI (tgl_transaksi);
 CREATE INDEX idx_pengeluaran_tgl ON PENGELUARAN (tgl_pengeluaran);
 
--- ---------- Tambahan untuk aplikasi ----------
 CREATE TABLE ADMIN_USERS (
   id_admin      INT AUTO_INCREMENT PRIMARY KEY,
   username      VARCHAR(50)  NOT NULL UNIQUE,
@@ -69,11 +61,9 @@ CREATE TABLE ADMIN_USERS (
   nama_lengkap  VARCHAR(100) NOT NULL
 );
 
--- Login awal: admin / admin123  (SEGERA ganti, lihat README)
 INSERT INTO ADMIN_USERS (username, password_hash, nama_lengkap) VALUES
 ('admin', '$2y$10$CuUamz2o6GGradS2/b3i8u3U8HrXKyJ2J7pD5izB8AYVYsemCnyFm', 'Bule (Pemilik)');
 
--- ---------- Master data MENU (Lampiran C: daftar harga & menu) ----------
 INSERT INTO MENU (nama_menu, harga) VALUES
 -- Rp2.000
 ('Risol Mayo', 2000), ('Risol Kentang Wortel', 2000), ('Lumpia Rebung', 2000),

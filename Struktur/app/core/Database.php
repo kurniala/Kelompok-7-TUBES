@@ -1,9 +1,6 @@
 <?php
 declare(strict_types=1);
 
-/**
- * Koneksi PDO (singleton). Seluruh query di aplikasi memakai prepared statement.
- */
 final class Database
 {
     private static ?PDO $pdo = null;

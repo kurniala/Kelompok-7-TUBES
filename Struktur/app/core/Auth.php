@@ -25,14 +25,12 @@ final class Auth
         return max(0, $until - time());
     }
 
-    /** @return bool true jika kredensial benar */
     public static function attempt(string $username, string $password): bool
     {
         if (self::lockedFor() > 0) {
             return false;
         }
         $user = (new UserModel())->findByUsername($username);
-        // password_verify tetap dijalankan agar waktu respons seragam
         $hash = $user['password_hash'] ?? '$2y$10$usesomesillystringforsaltuQpTbqQYLQ3e6x9pD1cXQ1m2h5hS6';
         $ok = password_verify($password, $hash) && $user !== null;
 

@@ -1,10 +1,6 @@
 <?php
 declare(strict_types=1);
 
-/**
- * Base Model (M pada MVC). Membungkus PDO: prepare -> bind -> execute.
- * Parameter bernama (":nama") otomatis di-bind sesuai tipe (int / null / string).
- */
 abstract class Model
 {
     protected PDO $db;
@@ -47,7 +43,6 @@ abstract class Model
         return (int) $this->db->lastInsertId();
     }
 
-    /** Jalankan blok dalam transaksi database; rollback jika ada exception. */
     public function transaction(callable $fn)
     {
         $this->db->beginTransaction();
