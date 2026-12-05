@@ -72,6 +72,15 @@
     recalc();
   }
 
+  var ubahMin = $('[data-ubah-min]');
+  ubahMin.addEventListener('click', function () {
+    var nilai = window.prompt('Minimal PO (pcs):', minQty);
+    if (nilai === null) { return; }
+    $('[name=po_min_baru]').value = nilai.trim();
+    form.action = ubahMin.dataset.ubahMin;
+    form.submit();
+  });
+
   form.addEventListener('input', recalc);
   form.addEventListener('change', recalc);
   form.addEventListener('click', function (e) {

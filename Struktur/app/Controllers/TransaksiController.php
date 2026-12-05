@@ -84,6 +84,20 @@ class TransaksiController extends Controller
         redirect('transaksi');
     }
 
+    public function minpo(): void
+    {
+        $this->requirePost();
+        $min = $this->intInput('po_min_baru');
+        if ($min < 1 || $min > 10000) {
+            flash('error', 'Minimal PO harus berupa angka 1 sampai 10000.');
+        } else {
+            $this->trx->setPoMin($min);
+            flash('success', "Minimal PO diubah menjadi $min pcs.");
+        }
+        $id = $this->intInput('trx_id');
+        $this->back($id > 0 ? "transaksi/edit/$id" : 'transaksi/create', $_POST);
+    }
+
     private function safeNext(): ?string
     {
         return $this->input('next') === 'dashboard' ? '' : null;
@@ -98,7 +112,7 @@ class TransaksiController extends Controller
             'items'    => $items,
             'menus'    => $menus,
             'pelanggan' => $this->pel->options(),
-            'rules'    => ['min_qty' => config('po_min_qty'), 'dp' => config('dp_threshold')],
+            'rules'    => ['min_qty' => $this->trx->poMin(), 'dp' => config('dp_threshold')],
         ]);
     }
 
@@ -163,7 +177,7 @@ class TransaksiController extends Controller
             } else {
                 $jamVal = strlen($jam) === 5 ? $jam . ':00' : $jam;
             }
-            $min = (int) config('po_min_qty');
+            $min = $this->trx->poMin();
             if ($qtyTotal < $min) {
                 $errors[] = "Pesanan PO minimal $min pcs (saat ini $qtyTotal pcs).";
             }

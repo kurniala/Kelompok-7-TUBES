@@ -122,4 +122,19 @@ class TransaksiModel extends Model
             [':id' => $id]
         )->rowCount() > 0;
     }
+
+    public function poMin(): int
+    {
+        $v = $this->value("SELECT nilai FROM PENGATURAN WHERE nama = 'po_min_qty'");
+        return $v === null ? (int) config('po_min_qty') : (int) $v;
+    }
+
+    public function setPoMin(int $qty): void
+    {
+        $this->run(
+            "INSERT INTO PENGATURAN (nama, nilai) VALUES ('po_min_qty', ?)
+             ON DUPLICATE KEY UPDATE nilai = VALUES(nilai)",
+            [$qty]
+        );
+    }
 }

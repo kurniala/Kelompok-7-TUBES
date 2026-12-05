@@ -51,6 +51,11 @@ CREATE TABLE PENGELUARAN (
   nominal         INT NOT NULL
 );
 
+CREATE TABLE IF NOT EXISTS PENGATURAN (
+  nama  VARCHAR(50) PRIMARY KEY,
+  nilai INT NOT NULL
+);
+
 CREATE INDEX idx_transaksi_tgl  ON TRANSAKSI (tgl_transaksi);
 CREATE INDEX idx_pengeluaran_tgl ON PENGELUARAN (tgl_pengeluaran);
 

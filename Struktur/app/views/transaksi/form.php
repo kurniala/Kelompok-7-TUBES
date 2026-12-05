@@ -45,6 +45,8 @@ $menuOptions = function (int $selected) use ($groups): string {
 <form method="post" action="<?= $action ?>" class="trx-form" id="trx-form"
       data-min-qty="<?= (int) $rules['min_qty'] ?>" data-dp-threshold="<?= (int) $rules['dp'] ?>">
   <?= csrf_field() ?>
+  <input type="hidden" name="po_min_baru">
+  <input type="hidden" name="trx_id" value="<?= (int) ($t['id_transaksi'] ?? 0) ?>">
 
   <div class="trx-layout">
     <div class="trx-main">
@@ -120,7 +122,10 @@ $menuOptions = function (int $selected) use ($groups): string {
         </dl>
 
         <ul class="rules po-only" aria-live="polite">
-          <li data-rule-qty>PO minimal <?= (int) $rules['min_qty'] ?> pcs</li>
+          <li data-rule-qty>PO minimal <?= (int) $rules['min_qty'] ?> pcs
+            <button class="btn btn-ghost btn-sm" type="button" data-ubah-min="<?= url('transaksi/minpo') ?>"
+            style="min-height:24px;padding:1px 8px;font-size:12px;margin-left:8px">Ubah</button>
+          </li>
           <li data-rule-dp>DP wajib jika total di atas <?= e(rupiah($rules['dp'])) ?></li>
         </ul>
         <p class="muted small harian-only">Penjualan harian dibayar tunai dan langsung berstatus Lunas.</p>
