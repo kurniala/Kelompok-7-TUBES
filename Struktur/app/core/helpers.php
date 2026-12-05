@@ -256,10 +256,23 @@ function svg_bars(array $rows): string
         if ($ho > 0) {
             $s .= '<rect class="bar-out" x="' . ($cx + 1) . '" y="' . ($pt + $ph - $ho) . '" width="' . $bw . '" height="' . $ho . '" rx="2"/>';
         }
-        $s .= '</g>';
-        $every = $n > 20 ? 3 : ($n > 10 ? 2 : 1);
-        if ($i % $every === 0 || $i === $n - 1) {
-            $label = date('j', strtotime($r['tgl'])) . ($i === 0 || date('j', strtotime($r['tgl'])) === '1' ? ' ' . BULAN_PENDEK[(int) date('n', strtotime($r['tgl']))] : '');
+                $t = strtotime($r['tgl']);
+        $bulan = BULAN_PENDEK[(int) date('n', $t)];
+        $label = '';
+        if ($n > 62) {
+            if (date('j', $t) === '1') {
+                $jarak = max(1, (int) ceil($n / 30 / 12));
+                if (((int) date('n', $t) - 1) % $jarak === 0) {
+                    $label = $bulan . ' ' . date('y', $t);
+                }
+            }
+        } else {
+            $every = max(1, (int) ceil($n / 11));
+            if ($i % $every === 0) {
+                $label = date('j', $t) . ($i === 0 || date('j', $t) <= $every ? ' ' . $bulan : '');
+            }
+        }
+        if ($label !== '') {
             $s .= '<text class="axis" x="' . $cx . '" y="' . ($H - 12) . '" text-anchor="middle">' . e($label) . '</text>';
         }
     }
