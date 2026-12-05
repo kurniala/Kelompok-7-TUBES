@@ -84,3 +84,7 @@ INSERT INTO MENU (nama_menu, harga) VALUES
 ('Kroket', 3000), ('Bolu Gulung', 3000), ('Bolu Sarang Semut', 3000), ('Aneka Puding', 3000),
 -- Rp5.000
 ('Lemper Abon Ayam / Ikan', 5000);
+
+INSERT INTO ADMIN_USERS (username, password_hash, nama_lengkap)
+VALUES ('admin', '$2y$10$0zhSfT4bVtZwnitj09wI5umE2Wvp8Yb9Q5KbPWn8VUbnhrYSuLutO', 'Bule (Pemilik)')
+ON DUPLICATE KEY UPDATE password_hash = VALUES(password_hash);

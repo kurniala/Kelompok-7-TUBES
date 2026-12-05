@@ -5,7 +5,7 @@ return [
     'debug'    => getenv('APP_DEBUG') === '1',
     'timezone' => 'Asia/Makassar',
 
-    'require_login' => false,
+    'require_login' => true,
 
     'db' => [
         'host'    => getenv('DB_HOST') ?: '127.0.0.1',
