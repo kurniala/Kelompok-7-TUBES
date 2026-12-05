@@ -1,6 +1,6 @@
-CREATE DATABASE IF NOT EXISTS db_kue_mama_kembar
+CREATE DATABASE IF NOT EXISTS db_kue_mama_kembar_tubes
   CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-USE db_kue_mama_kembar;
+USE db_kue_mama_kembar_tubes;
 
 DROP TABLE IF EXISTS DETAIL_TRANSAKSI;
 DROP TABLE IF EXISTS TRANSAKSI;
