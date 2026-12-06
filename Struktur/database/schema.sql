@@ -93,3 +93,6 @@ INSERT INTO MENU (nama_menu, harga) VALUES
 INSERT INTO ADMIN_USERS (username, password_hash, nama_lengkap)
 VALUES ('admin', '$2y$10$0zhSfT4bVtZwnitj09wI5umE2Wvp8Yb9Q5KbPWn8VUbnhrYSuLutO', 'Bule (Pemilik)')
 ON DUPLICATE KEY UPDATE password_hash = VALUES(password_hash);
+
+ALTER TABLE MENU      ADD COLUMN dihapus TINYINT(1) NOT NULL DEFAULT 0;
+ALTER TABLE PELANGGAN ADD COLUMN dihapus TINYINT(1) NOT NULL DEFAULT 0;

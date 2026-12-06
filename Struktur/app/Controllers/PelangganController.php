@@ -68,14 +68,13 @@ class PelangganController extends Controller
     {
         $this->requirePost();
         $row = $this->pel->find($id) ?? $this->notFound();
-        $n = $this->pel->transaksiCount($id);
-        if ($n > 0) {
-            // FK transaksi.id_pelanggan = ON DELETE SET NULL: PO lama akan kehilangan identitas pemesan.
-            flash('error', "Pelanggan \"{$row['nama_pelanggan']}\" punya $n transaksi, jadi tidak dihapus agar identitas pemesan PO tetap tercatat.");
-            redirect('pelanggan');
+        if ($this->pel->transaksiCount($id) > 0) {
+            $this->pel->arsipkan($id);
+            flash('success', "Pelanggan \"{$row['nama_pelanggan']}\" dihapus dari daftar. Transaksi lama tetap utuh.");
+        } else {
+            $this->pel->delete($id);
+            flash('success', 'Pelanggan dihapus.');
         }
-        $this->pel->delete($id);
-        flash('success', 'Pelanggan dihapus.');
         redirect('pelanggan');
     }
 
@@ -88,7 +87,7 @@ class PelangganController extends Controller
             $err = 'Nama pelanggan wajib diisi (maks. 100 karakter).';
         } elseif (!preg_match('/^\+?\d{8,15}$/', $wa) || strlen($wa) > 15) {
             $err = 'Nomor WhatsApp harus 8–15 digit angka.';
-        } elseif ($this->pel->waExists($wa, $exceptId)) {
+        } elseif ($this->pel->waExists($wa, $exceptId, $exceptId > 0)) {
             $err = 'Nomor WhatsApp sudah terdaftar pada pelanggan lain.';
         }
         return [$nama, $wa, $err];

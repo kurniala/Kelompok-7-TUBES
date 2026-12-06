@@ -105,13 +105,13 @@ class TransaksiController extends Controller
 
     private function form(?array $t, ?array $items): void
     {
-        $menus = $this->menu->list();
+        $menus = $this->menu->list('', 0, array_column($items ?? [], 'id_menu'));
         $this->render('transaksi/form', [
             'title'    => $t ? 'Ubah Transaksi #' . $t['id_transaksi'] : 'Transaksi Baru',
             't'        => $t,
             'items'    => $items,
             'menus'    => $menus,
-            'pelanggan' => $this->pel->options(),
+            'pelanggan' => $this->pel->options((int) ($t['id_pelanggan'] ?? 0)),
             'rules'    => ['min_qty' => $this->trx->poMin(), 'dp' => config('dp_threshold')],
         ]);
     }

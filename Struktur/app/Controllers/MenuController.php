@@ -66,12 +66,13 @@ class MenuController extends Controller
         $this->requirePost();
         $row = $this->menu->find($id) ?? $this->notFound();
         $used = $this->menu->usageCount($id);
-        if ($used > 0) {
-            flash('error', "Menu \"{$row['nama_menu']}\" sudah dipakai di $used rincian transaksi dan tidak bisa dihapus (agar riwayat penjualan aman).");
-            redirect('menu');
+        if ($this->menu->usageCount($id) > 0) {
+            $this->menu->arsipkan($id);
+            flash('success', "Menu \"{$row['nama_menu']}\" dihapus dari daftar. Transaksi lama tetap utuh.");
+        } else {
+            $this->menu->delete($id);
+            flash('success', "Menu \"{$row['nama_menu']}\" dihapus.");
         }
-        $this->menu->delete($id);
-        flash('success', "Menu \"{$row['nama_menu']}\" dihapus.");
         redirect('menu');
     }
 

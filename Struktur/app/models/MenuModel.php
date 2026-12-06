@@ -3,12 +3,14 @@ declare(strict_types=1);
 
 class MenuModel extends Model
 {
-    public function list(string $q = '', int $harga = 0): array
+    public function list(string $q = '', int $harga = 0, array $sertakan = []): array
     {
         $sql = 'SELECT m.*, COALESCE(SUM(d.qty), 0) AS terjual
                 FROM MENU m LEFT JOIN DETAIL_TRANSAKSI d ON d.id_menu = m.id_menu
                 WHERE 1=1';
         $p = [];
+        $sertakan = array_values(array_filter(array_map('intval', $sertakan)));
+        $sql .= $sertakan ? ' AND (m.dihapus = 0 OR m.id_menu IN (' . implode(',', $sertakan) . '))' : ' AND m.dihapus = 0';
         if ($q !== '') {
             $sql .= ' AND m.nama_menu LIKE :q';
             $p[':q'] = '%' . $q . '%';
@@ -23,7 +25,7 @@ class MenuModel extends Model
 
     public function hargaOptions(): array
     {
-        return array_column($this->all('SELECT DISTINCT harga FROM MENU ORDER BY harga'), 'harga');
+        return array_column($this->all('SELECT DISTINCT harga FROM MENU WHERE dihapus = 0 ORDER BY harga'), 'harga');
     }
 
     public function find(int $id): ?array
@@ -59,6 +61,10 @@ class MenuModel extends Model
         return (int) $this->value('SELECT COUNT(*) FROM DETAIL_TRANSAKSI WHERE id_menu = :id', [':id' => $id]);
     }
 
+    public function arsipkan(int $id): void
+    {
+        $this->run('UPDATE MENU SET dihapus = 1 WHERE id_menu = :id', [':id' => $id]);
+    }
     public function delete(int $id): void
     {
         $this->run('DELETE FROM MENU WHERE id_menu = :id', [':id' => $id]);
