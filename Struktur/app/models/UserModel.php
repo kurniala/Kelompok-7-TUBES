@@ -5,6 +5,6 @@ class UserModel extends Model
 {
     public function findByUsername(string $username): ?array
     {
-        return $this->one('SELECT * FROM ADMIN_USERS WHERE username = :u', [':u' => $username]);
+        return $this->table('ADMIN_USERS')->where('username', $username)->first();
     }
 }
